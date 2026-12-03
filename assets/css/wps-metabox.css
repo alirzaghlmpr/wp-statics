@@ -1,0 +1,336 @@
+/*
+ * WP Statics — per-content analytics metabox.
+ * Everything is scoped under .wps-mb, so nothing leaks into the rest of
+ * wp-admin and this file can load on any edit screen.
+ */
+
+@font-face {
+	font-family: 'WPS Vazirmatn';
+	src: url('../fonts/Vazirmatn-variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+.wps-mb {
+	--wps-ink: #17212f;
+	--wps-muted: #5b6675;
+	--wps-line: #e3e6eb;
+	--wps-line-soft: #eef0f3;
+	--wps-surface: #ffffff;
+	--wps-wash: #f6f7f9;
+	--wps-accent: #0b7a85;
+	--wps-accent-tint: #e6f4f5;
+	--wps-good: #1a7f4b;
+	--wps-bad: #c92a2a;
+
+	color: var(--wps-ink);
+	font-family: 'WPS Vazirmatn', Tahoma, 'Segoe UI', system-ui, sans-serif;
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.wps-mb *,
+.wps-mb *::before,
+.wps-mb *::after {
+	box-sizing: border-box;
+}
+
+.wps-mb :focus-visible {
+	outline: 2px solid var(--wps-accent);
+	outline-offset: 2px;
+}
+
+/* ---------- Top bar: range tabs + live chips ---------- */
+
+.wps-mb__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	padding-bottom: 12px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--wps-line-soft);
+}
+
+.wps-mb__tabs {
+	display: inline-flex;
+	padding: 3px;
+	background: var(--wps-wash);
+	border: 1px solid var(--wps-line);
+	border-radius: 999px;
+}
+
+.wps-mb__tab {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	padding: 4px 14px;
+	border-radius: 999px;
+	color: var(--wps-muted);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.wps-mb__tab:hover {
+	color: var(--wps-ink);
+}
+
+.wps-mb__tab.is-active {
+	background: var(--wps-surface);
+	color: var(--wps-ink);
+	font-weight: 600;
+	box-shadow: 0 1px 2px rgba(23, 33, 47, 0.12);
+}
+
+.wps-mb__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.wps-mb__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px;
+	border: 1px solid var(--wps-line);
+	border-radius: 999px;
+	color: var(--wps-muted);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.wps-mb__chip--live {
+	background: var(--wps-accent-tint);
+	border-color: transparent;
+	color: #08545b;
+}
+
+.wps-mb__chip--live i {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--wps-accent);
+	box-shadow: 0 0 0 3px rgba(11, 122, 133, 0.18);
+}
+
+/* ---------- KPI cards ---------- */
+
+.wps-mb__kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.wps-mb__kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	background: var(--wps-wash);
+	border: 1px solid var(--wps-line-soft);
+	border-radius: 10px;
+}
+
+.wps-mb__kpi-label {
+	color: var(--wps-muted);
+	font-size: 12px;
+}
+
+.wps-mb__kpi-value {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: -0.01em;
+	overflow-wrap: anywhere;
+}
+
+.wps-mb__delta {
+	font-size: 11px;
+	line-height: 1.5;
+	color: var(--wps-muted);
+}
+
+.wps-mb__delta.is-up {
+	color: var(--wps-good);
+}
+
+.wps-mb__delta.is-down {
+	color: var(--wps-bad);
+}
+
+.wps-mb__delta.is-flat {
+	color: var(--wps-muted);
+}
+
+/* ---------- Daily trend ---------- */
+
+.wps-mb__trend {
+	margin-bottom: 16px;
+}
+
+.wps-mb__spark {
+	display: block;
+	width: 100%;
+	height: 56px;
+}
+
+.wps-mb__spark-line {
+	fill: none;
+	stroke: var(--wps-accent);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.wps-mb__spark-area {
+	fill: rgba(11, 122, 133, 0.12);
+	stroke: none;
+}
+
+.wps-mb__spark-empty {
+	padding: 16px 12px;
+	background: var(--wps-wash);
+	border: 1px dashed var(--wps-line);
+	border-radius: 8px;
+	color: var(--wps-muted);
+	font-size: 12px;
+	text-align: center;
+}
+
+.wps-mb__trend-caption {
+	display: block;
+	margin-top: 4px;
+	color: var(--wps-muted);
+	font-size: 11px;
+}
+
+/* ---------- Breakdown panels ---------- */
+
+.wps-mb__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+	gap: 12px;
+}
+
+.wps-mb__panel {
+	padding: 10px 12px 12px;
+	border: 1px solid var(--wps-line-soft);
+	border-radius: 10px;
+}
+
+.wps-mb__panel-title {
+	margin: 0 0 8px;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--wps-muted);
+}
+
+.wps-mb__panel-empty {
+	margin: 0;
+	color: var(--wps-muted);
+	font-size: 12px;
+}
+
+.wps-mb__rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.wps-mb__row {
+	display: grid;
+	grid-template-columns: 9px minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 8px;
+	row-gap: 3px;
+}
+
+.wps-mb__dot {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--c, #adb5bd);
+}
+
+.wps-mb__row-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 12px;
+}
+
+.wps-mb__row-value {
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.wps-mb__row-sub {
+	color: var(--wps-muted);
+	font-weight: 400;
+}
+
+.wps-mb__row-bar {
+	grid-column: 2 / 4;
+	display: block;
+	height: 3px;
+	background: var(--wps-line-soft);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.wps-mb__row-bar i {
+	display: block;
+	height: 100%;
+	width: var(--w, 0%);
+	background: var(--c, #adb5bd);
+	border-radius: inherit;
+}
+
+/* ---------- Notes, footer, empty states ---------- */
+
+.wps-mb__note {
+	margin: 12px 0 0;
+	padding: 8px 10px;
+	background: #fff8e8;
+	border: 1px solid #f1e2bf;
+	border-radius: 8px;
+	color: #6b4a00;
+	font-size: 11px;
+	line-height: 1.7;
+}
+
+.wps-mb__foot {
+	margin: 12px 0 0;
+	font-size: 12px;
+}
+
+.wps-mb__foot a {
+	color: var(--wps-accent);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.wps-mb__foot a:hover {
+	text-decoration: underline;
+}
+
+.wps-mb__empty {
+	margin: 0;
+	color: var(--wps-muted);
+}
+
+.wps-mb__pane[hidden] {
+	display: none;
+}

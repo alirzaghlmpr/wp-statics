@@ -6,11 +6,11 @@
 
 **Lightweight, privacy-friendly site analytics for WordPress and WooCommerce.**
 
-<sub>آمار بازدید صفحات، کاربران آنلاین و تفکیک منبع بازدید به همراه گزارش فروش هر محصول ووکامرس</sub>
+<sub>آمار بازدید صفحات، کاربران آنلاین، تفکیک منبع بازدید و گزارش جامع هر نوشته، برگه و محصول</sub>
 
 <br>
 
-![Version](https://img.shields.io/badge/version-0.2.1-7c3aed?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.0-7c3aed?style=flat-square)
 ![WordPress](https://img.shields.io/badge/WordPress-6.9%2B-21759b?style=flat-square&logo=wordpress&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square&logo=php&logoColor=white)
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-optional-96588a?style=flat-square&logo=woocommerce&logoColor=white)
@@ -34,6 +34,7 @@ It runs inside your own WordPress database, so there is **no third-party script*
 | 🟢 | **Online users** | Who is on the site right now. |
 | 🧭 | **Traffic sources** | Direct, Google, Bing, other search engines, Instagram, Telegram, WhatsApp, Torob, Digikala, Basalam, Bale, Rubika, Eitaa and other referrals, classified from UTM parameters and referrer hosts. |
 | 📄 | **Top pages** | Most-viewed pages and posts, with a per-page channel breakdown. |
+| 📈 | **Per-content analytics** | A full analytics panel on the edit screen of every post, page and product: 7/30-day views with period-over-period change, daily trend, unique visitors, share of site traffic, average reading time, live views today, lifetime views, and breakdowns by source, device, referrer and UTM campaign. |
 | 🛍️ | **WooCommerce products** | Sales and revenue per product, split by traffic source. |
 | 🔻 | **Sales funnel** | How visitors move from views to cart to order. |
 | 🚧 | **404 monitor** | The most-requested missing URLs, so you can fix broken links or add redirects. |
@@ -56,8 +57,9 @@ flowchart LR
 
 1. **Beacon.** A tiny front-end script (`assets/js/wps-tracker.js`, about 1.4 KB) sends the page URL, referrer and UTM parameters to a REST endpoint after the page loads. It does not block rendering and loads no external library.
 2. **Classification.** The endpoint classifies the visit on the server (`WPS_Source_Classifier`), filters bots, rate-limits per visitor hash and writes a row to a custom hits table.
-3. **Rollup.** A daily cron job rolls raw hits into a summary table (`wp_wps_daily_stats`) and prunes raw rows after the retention window. Summaries are kept indefinitely, so long-term reports stay fast.
-4. **Reporting.** The admin pages read from the summary and raw tables and render charts with the bundled Chart.js.
+3. **Rollup.** An hourly cron job rolls raw hits into a summary table (`wp_wps_daily_stats`) and prunes raw rows after the retention window. Summaries are kept indefinitely, so long-term reports stay fast.
+4. **Engagement.** While a tab is visible the beacon sends one heartbeat per minute. Heartbeats never inflate view counts; they are only used to estimate average reading time per article.
+5. **Reporting.** The admin pages read from the summary and raw tables and render charts with the bundled Chart.js. Each post, page and product also gets a full analytics panel on its own edit screen.
 
 ### 🔒 Privacy
 
@@ -81,6 +83,21 @@ WP Statics is **cookieless**.
 2. Activate **WP Statics** from the **Plugins** screen. The activator creates its tables.
 3. Open **آمار سایت** (Site Stats) in the admin menu.
 4. *Optional:* adjust the retention window and other options on the settings page.
+
+## 📈 Per-content analytics
+
+Every post, page and WooCommerce product has an analytics panel on its edit screen (below the editor for content, below the product data for products). It is built for editorial workflows:
+
+| Metric | Source |
+|---|---|
+| Views, daily trend, period-over-period change, share of site traffic | Daily rollup — full history |
+| Views today (live) | Raw hits — refreshed on every page load |
+| Lifetime views | Daily rollup — kept after raw data is pruned |
+| Unique visitors, devices, top referrers, UTM campaigns | Raw hits, limited to the retention window |
+| Average reading time | Heartbeat rows (one per visible minute, capped at 60 min per visitor-day) |
+| Sales, revenue, conversion and sales by source (products only) | Sales rollup |
+
+Two range tabs — **7 days** and **30 days** — switch without reloading the edit screen, so unsaved editor content is never at risk. Metrics that come from raw hits are clamped to the retention window, and the panel says so when that happens.
 
 ## 🗂️ Admin pages
 
@@ -132,7 +149,8 @@ Deleting the plugin from the **Plugins** screen runs `uninstall.php`, which drop
 
 | Version | Notes |
 |---|---|
-| **0.2.1** | Current version. |
+| **0.3.0** | Per-content analytics: a richer edit-screen panel for posts, pages and products — 7/30-day ranges, daily trend, change vs. the previous period, unique visitors, share of site traffic, average reading time, live views today, lifetime views, and device / referrer / UTM-campaign breakdowns; products also get revenue and conversion. No database migration needed. |
+| 0.2.1 | Rollup-based dashboards, WooCommerce sales funnel, 404 monitor, link builder, CSV export. |
 
 ## 📄 License
 
